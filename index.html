@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madrid Stripes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Intro screen: museum-style wall note -->
+  <section id="intro">
+    <div class="note">
+      <p><strong>Madrid Stripes</strong>, 1997–today.</p>
+      <p>Each line is one day in Madrid, coloured by its highest temperature.</p>
+      <p>Scroll slowly.</p>
+      <p id="status">Loading data…</p>
+    </div>
+  </section>
+
+  <!-- 2. Stripes: one canvas per year is added here by script.js -->
+  <main id="stripes"></main>
+
+  <!-- Fixed label: year + season of the stripe at the centre of the screen -->
+  <div id="label" aria-live="off"></div>
+
+  <!-- 3. End: revealed when the scroll reaches the bottom -->
+  <div id="today">today</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

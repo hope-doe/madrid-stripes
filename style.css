@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #ffffff;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color: #000000;
+}
+
+/* 1. Intro screen */
+#intro {
+  position: relative;
+  height: 100vh;
+  background: #ffffff;
+}
+
+.note {
+  position: absolute;
+  top: 48px;
+  right: 48px;
+  max-width: 360px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.note p + p {
+  margin-top: 0.75em;
+}
+
+.note strong {
+  font-weight: 500;
+}
+
+#status {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: #888888;
+}
+
+/* 2. Stripes: each canvas is 1px wide and stretched to full width.
+   Every row is a single colour, so stretching sideways loses nothing. */
+#stripes canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+/* Fixed label, vertically centred on the left */
+#label {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* 3. End word */
+#today {
+  position: fixed;
+  right: 48px;
+  bottom: 48px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+#label.visible,
+#today.visible {
+  opacity: 1;
+}
