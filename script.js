@@ -1,5 +1,5 @@
 // ===== Settings you can play with =====
-const PX_PER_DAY = 2;              // height of one day's stripe, in pixels
+const PX_PER_DAY = 2;              // width of one day's line, in pixels
 const START_DATE = '1997-01-01';
 const LATITUDE = 40.4168;          // Madrid
 const LONGITUDE = -3.7038;
@@ -109,15 +109,15 @@ function draw() {
 
   for (const yearDays of byYear.values()) {
     const canvas = document.createElement('canvas');
-    const height = yearDays.length * PX_PER_DAY;
-    canvas.width = 1;                    // stretched to full width by CSS
-    canvas.height = height;
-    canvas.style.height = height + 'px';
+    const width = yearDays.length * PX_PER_DAY;
+    canvas.width = width;
+    canvas.height = 1;                   // stretched to full height by CSS
+    canvas.style.width = width + 'px';
 
     const ctx = canvas.getContext('2d');
     yearDays.forEach((day, i) => {
       ctx.fillStyle = colourFor(day.temp);
-      ctx.fillRect(0, i * PX_PER_DAY, 1, PX_PER_DAY);
+      ctx.fillRect(i * PX_PER_DAY, 0, PX_PER_DAY, 1);
     });
     stripesEl.appendChild(canvas);
   }
@@ -135,8 +135,8 @@ let ticking = false;
 function update() {
   ticking = false;
 
-  // Which stripe sits at the vertical centre of the screen?
-  const centre = window.scrollY + window.innerHeight / 2 - stripesEl.offsetTop;
+  // Which line sits at the horizontal centre of the screen?
+  const centre = window.scrollX + window.innerWidth / 2 - stripesEl.offsetLeft;
   if (centre < 0 || days.length === 0) {
     labelEl.classList.remove('visible');
   } else {
@@ -145,10 +145,19 @@ function update() {
     labelEl.classList.add('visible');
   }
 
-  // Reached the bottom?
-  const atBottom = window.scrollY + window.innerHeight
-    >= document.documentElement.scrollHeight - 4;
-  todayEl.classList.toggle('visible', atBottom && days.length > 0);
+  // Reached the right end?
+  const atEnd = window.scrollX + window.innerWidth
+    >= document.documentElement.scrollWidth - 4;
+  todayEl.classList.toggle('visible', atEnd && days.length > 0);
+}
+
+// A normal mouse wheel scrolls up and down: turn that into sideways scrolling.
+// Trackpad swipes that are already sideways are left alone.
+function onWheel(event) {
+  if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+    event.preventDefault();
+    window.scrollBy(event.deltaY, 0);
+  }
 }
 
 function onScroll() {
@@ -166,6 +175,7 @@ async function start() {
     draw();
     statusEl.textContent = '';
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('resize', onScroll);
     update();
   } catch (error) {

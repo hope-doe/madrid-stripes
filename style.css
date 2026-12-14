@@ -4,16 +4,45 @@
   box-sizing: border-box;
 }
 
+/* The page scrolls sideways: always show the horizontal scroll bar */
+html {
+  overflow-x: scroll;
+  overflow-y: hidden;
+}
+
 body {
+  display: flex;               /* intro and stripes sit side by side */
+  width: max-content;
+  height: 100vh;
   background: #ffffff;
   font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
   color: #000000;
 }
 
-/* 1. Intro screen */
+/* Scroll bar look: Chrome and Safari */
+::-webkit-scrollbar {
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f2f2f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #9a9a9a;
+  border-radius: 5px;
+}
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #9a9a9a #f2f2f2;
+  }
+}
+
+/* 1. Intro screen: one full screen before the stripes start */
 #intro {
   position: relative;
-  height: 100vh;
+  flex: 0 0 100vw;
+  height: 100%;
   background: #ffffff;
 }
 
@@ -40,20 +69,26 @@ body {
   color: #888888;
 }
 
-/* 2. Stripes: each canvas is 1px wide and stretched to full width.
-   Every row is a single colour, so stretching sideways loses nothing. */
+/* 2. Stripes: one canvas per year, side by side.
+   Each canvas is 1px tall and stretched to full height.
+   Every column is a single colour, so stretching loses nothing. */
+#stripes {
+  display: flex;
+  height: 100%;
+}
+
 #stripes canvas {
   display: block;
-  width: 100%;
+  height: 100%;
   image-rendering: pixelated;
 }
 
-/* Fixed label, vertically centred on the left */
+/* Fixed label, horizontally centred at the top */
 #label {
   position: fixed;
-  left: 24px;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
   font-size: 13px;
   letter-spacing: 0.05em;
   color: #ffffff;
